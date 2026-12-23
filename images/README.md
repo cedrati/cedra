@@ -4,6 +4,7 @@
 
 ## Files
 
+- `lemon.svg`: a blue lemon, the emblem of the project, drawn by `make_lemon.py`
 - `twins.svg`: two different quasicrystals and their common diffraction pattern
 - `Distribution.PNG`: histogram of the Kronecker sequence X_n = {n ln C}
 - `Chaos_Order.PNG`: X_n compared with (n - ln C) mod 1, which is constant because n is an integer

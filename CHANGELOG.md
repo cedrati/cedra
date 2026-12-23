@@ -10,6 +10,8 @@
 
 ### Changed
 - README rewritten around the twins, for readers who are new to the subject.
+- README formulas in plain text, so that they also read well in the GitHub app.
+- A blue lemon, `images/lemon.svg`, drawn by `images/make_lemon.py`.
 
 ### Fixed
 - `docs/near-periods.md`: the share of numbers whose continued fraction starts with six 1s is 0.37 %, not 0.5 %.
