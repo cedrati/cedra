@@ -1,6 +1,7 @@
 """Unit tests: python -m unittest test_cedra"""
 
 from decimal import Decimal
+from fractions import Fraction
 import random
 import unittest
 
@@ -9,6 +10,7 @@ from cedra import (CONJUGATES_DEC, LOG_CONJUGATES_DEC, halton, kronecker_nd, l2_
                    eval_poly, factor_complexity, frac, kronecker, mismatch_density,
                    mismatch_positions, model_set, star_discrepancy, window_word)
 from cedra_biquadratic import CedraSolver
+from cedra_twins import differing_lags_bound, twin_sets, twin_words
 
 
 class TestConstant(unittest.TestCase):
@@ -163,6 +165,39 @@ class TestLittlewood(unittest.TestCase):
         from cedra_littlewood import brute_force_records
         rec = brute_force_records(LOG_CONJUGATES_DEC[0], LOG_CONJUGATES_DEC[1], 100000)
         self.assertEqual(rec[-1][0], 47)
+
+
+class TestTwins(unittest.TestCase):
+    """Theorem E: homometric twins (docs/homometric-twins.md)."""
+
+    def test_same_differences_not_congruent(self):
+        for size in range(10, 40):
+            a, b = twin_sets(size)
+            self.assertEqual(len(a), size)
+            diffs = [sorted(q - p for p in s for q in s if q > p) for s in (a, b)]
+            self.assertEqual(diffs[0], diffs[1])
+            self.assertNotEqual(a, b)
+            self.assertNotEqual(a, sorted(size + 5 - x for x in b))
+
+    def test_points_in_common(self):
+        for size in (10, 17, 50):
+            a, b = twin_sets(size)
+            self.assertEqual(len(set(a) & set(b)), size - 2)
+
+    def test_same_two_point_correlations(self):
+        n, (wa, wb) = 200000, twin_words(200000, 10)
+        for m in (1, 2, 3, 5, 13, 47):
+            ea, eb = (sum(x & y for x, y in zip(w, w[m:])) / (n - m) for w in (wa, wb))
+            self.assertAlmostEqual(ea, eb, delta=3e-4)
+
+    def test_forbidden_pattern(self):
+        wa, wb = twin_words(100000, 10)
+        self.assertEqual(sum(x & y & z for x, y, z in zip(wa, wa[2:], wa[3:])), 0)
+        self.assertAlmostEqual(sum(x & y & z for x, y, z in zip(wb, wb[2:], wb[3:])) / 1e5, 0.01599, delta=5e-4)
+
+    def test_lag_bound(self):
+        for size in range(10, 30):
+            self.assertLessEqual(differing_lags_bound(size), Fraction(90, (size + 6) ** 2))
 
 
 class TestDiscrepancy(unittest.TestCase):

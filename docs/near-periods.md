@@ -108,5 +108,5 @@ For almost every real number, the continued fraction follows the Gauss–Kuzmin 
 
 So, as far as one can see, $\ln C$ behaves like a generic real number. Its two features are:
 
-- **the opening $[0; 1, 1, 1, 1, 1, 1, \dots]$**: about 0.5% of real numbers start this way, and it is the whole origin of the golden ratio flavour;
+- **the opening $[0; 1, 1, 1, 1, 1, 1, \dots]$**: about 0.4% of the numbers in $[0,1]$ start this way, and it is the whole origin of the golden ratio flavour;
 - **a giant quotient $a_{4091} = 73\,852$** (the next largest is $a_{136} = 8\,388$). By the theory above, $q_{4090}$, a number with about 2 100 digits, is an extraordinarily sharp near-period. It fails with density about $2/(73\,852\, q_{4090})$. Under Gauss–Kuzmin, a quotient this large appears among the first 11 000 terms with probability about 20%: rare, but not suspicious.
