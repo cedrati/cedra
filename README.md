@@ -43,8 +43,9 @@ Every result is either **proven** in the notes or **measured** by a script, and 
 | 7 | The Sturmian word is neither a substitution fixed point nor $k$-automatic | Proven (from 2) | [S-adic](docs/sturmian-sadic.md) |
 | 8 | **Theorem D.** $1, \ln\lvert C_1\rvert, \dots, \ln\lvert C_4\rvert$ (Galois conjugates) are linearly independent over $\mathbb{Q}$, via the totally split prime 167 | Proven | [higher dimensions](docs/higher-dimensions.md) |
 | 9 | An explicit integer with 2 117 digits gives the Littlewood product $n\lVert n\ln C_1\rVert\lVert n\ln\lvert C_2\rvert\rVert < 1.5 \times 10^{-7}$ | Certified computation | [higher dimensions](docs/higher-dimensions.md#littlewood-products) |
-| 10 | $\{n \ln C\}$ is about 5 times *less* uniform than $\{n/\varphi\}$ at $N = 10^5$ | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
-| 11 | The continued fraction of $\ln C$ looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
+| 10 | **Theorem E.** There are pairs of different Cedra quasicrystals with exactly the same diffraction, as close to each other as we like | Proven, verified to $N = 10^6$ | [homometric twins](docs/homometric-twins.md) |
+| 11 | $\{n \ln C\}$ is about 5 times *less* uniform than $\{n/\varphi\}$ at $N = 10^5$ | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
+| 12 | The continued fraction of $\ln C$ looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
 
 ## Background
 
@@ -81,13 +82,14 @@ cedra_start.py               Constant, minimal polynomial, continued fraction
 cedra_quasicrystal.py        Model set and Sturmian word, computed checks
 cedra_near_periods.py        Theorems A and B, N = 10^6
 cedra_diffraction.py         Theorem C: Bragg peaks, total intensity, autocorrelation
+cedra_twins.py               Theorem E: two quasicrystals with one diffraction
 cedra_sadic.py               S-adic construction, comparison with the Fibonacci word
 cedra_multidim.py            Theorem D: Galois conjugates, 2D and 4D discrepancy
 cedra_littlewood.py          Littlewood products, explicit witnesses along the convergents
 cedra_continued_fraction.py  Continued fraction statistics of ln C
 cedra_benchmark.py           1D discrepancy, chi-squared and autocorrelation benchmark
 cedra_biquadratic.py         Side utility: scale-invariant solver for ax^4 + bx^2 + c = 0
-test_cedra.py                Unit tests (36)
+test_cedra.py                Unit tests (41)
 docs/                        Mathematical notes with proofs
 ```
 
@@ -124,6 +126,15 @@ Constants are computed with `decimal` at 60 significant digits. With double-prec
 
 As a consequence, a finite test such as "no period in the first $N$ bits" proves nothing: 20 000 bits of this word are exactly 7068-periodic.
 
+**Homometric twins.** The pattern $n, n+2, n+3$ never occurs in the first of these quasicrystals, and it occurs in the second with density 0.016. Their diffraction is the same, peak by peak:
+
+```
+   7 10 13    17 18 20 23 26    31 33 36    41 44    54 57 60    64 65 67 70 73    78 80 ...
+ 4 7 10 13 15 17 18 20 23    28 31    36 38 41 44 51 54 57 60 62 64 65 67 70    75 78    ...
+```
+
+The finite sets behind them come from the companion project [Homometry](https://github.com/cedrati/Homometry).
+
 **One-dimensional uniformity**, star discrepancy $D^*_N$ (lower is better):
 
 | sequence | $N = 10^3$ | $N = 10^4$ | $N = 10^5$ |
@@ -144,7 +155,7 @@ As a consequence, a finite test such as "no period in the first $N$ bits" proves
 - **Not a random number generator.** $\{n\alpha\}$ is deterministic, strongly correlated, and its consecutive pairs lie on two lines. It must never be used for cryptography. Its very low chi-squared ($\chi^2 = 2.44$ against about 19 for random data, 20 bins) means *more regular than random*, not "more random".
 - **Not the best low-discrepancy choice.** In 1D the golden ratio is optimal and Cedra is about 5 times worse. In 2D and 4D, the Cedra Galois orbit beats random sampling but not R2 or Halton (see [higher dimensions](docs/higher-dimensions.md)).
 - **No physical claim.** "Temporal quasicrystal" refers here to a discrete-time mathematical model. The term is also used in physics for driven quantum systems, with which this work makes no connection.
-- **Context.** The results on near-periods, diffraction and S-adic structure belong to the classical theory of rotation words and model sets. The notes give self-contained proofs and explicit values for this example; they do not claim new general theorems.
+- **Context.** The results on near-periods, diffraction, S-adic structure and homometric twins belong to the classical theory of rotation words and model sets. The notes give self-contained proofs and explicit values for this example; they do not claim new general theorems.
 
 ## Open questions
 
@@ -160,7 +171,7 @@ As a consequence, a finite test such as "no period in the first $N$ bits" proves
   title        = {Cedra: an irrational rotation close to the golden ratio and its quasicrystals},
   year         = {2025},
   howpublished = {\url{https://github.com/cedrati/cedra}},
-  note         = {Notes and code, revised November 2026}
+  note         = {Notes and code, revised December 2026}
 }
 ```
 

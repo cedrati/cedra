@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-23: homometric twins
+
+### Added
+- `docs/homometric-twins.md`: Theorem E, pairs of different Cedra quasicrystals with the same diffraction, sharing a proportion 1 - 2/s of their points, with three-point correlations that differ on a set of lags of density at most 90/(s+6)^2.
+- `cedra_twins.py`: construction and numerical checks up to N = 10^6.
+- 5 new tests (41 total).
+
+### Fixed
+- `docs/near-periods.md`: the share of numbers whose continued fraction starts with six 1s is 0.37 %, not 0.5 %.
+- `docs/sturmian-sadic.md`: S-adic layers do repeat (sigma_1 five times); what never happens is that their sequence becomes periodic.
+
 ## 2026-11-22: Littlewood products
 
 ### Added
