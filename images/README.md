@@ -1,9 +1,10 @@
 # Cedra visualizations
 
-Figures produced during the first exploration of the constant (June 2025).
+`twins.svg` is drawn from the data by `make_twins.py` (December 2026). The other figures come from the first exploration of the constant (June 2025).
 
 ## Files
 
+- `twins.svg`: two different quasicrystals and their common diffraction pattern
 - `Distribution.PNG`: histogram of the Kronecker sequence X_n = {n ln C}
 - `Chaos_Order.PNG`: X_n compared with (n - ln C) mod 1, which is constant because n is an integer
 - `Transformation_field.PNG`: linear transformation field based on C
