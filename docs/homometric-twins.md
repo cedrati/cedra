@@ -60,7 +60,7 @@ $A = \lbrace0,1,3,4,5,6,9,10,11,15\rbrace$, $B = \lbrace0,3,4,5,6,8,9,10,14,15\r
 | $\Lambda_B$ | 0.02326 | 0.06250 | 0.18023 | 0.12500 | 0.22817 | 0.30967 |
 | theory | 0.02326 | 0.06250 | 0.18023 | 0.12500 | 0.22818 | 0.30967 |
 
-**Different three-point correlations.** The pattern $n, n+2, n+3$ **never** occurs in $\Lambda_A$. In $\Lambda_B$ it occurs with density 0.0160, first at $15, 17, 18$. No diffraction experiment can see this.
+**Different three-point correlations.** The pattern $n, n+2, n+3$ **never** occurs in $\Lambda_A$. In $\Lambda_B$ it occurs with density 0.0160, first at $15, 17, 18$. No diffraction experiment can see this, but [primes and electrons can](what-sees-the-twins.md).
 
 ## Larger twins
 

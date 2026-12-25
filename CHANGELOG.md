@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25: what sees the twins, and what the constant hides
+
+### Added
+- `docs/what-sees-the-twins.md`: primes in progression tell the twins apart (Theorem I), and so does an electron (Theorem J); a pattern that never occurs in B; the threshold of chaos for ln C in the standard map.
+- `docs/inside-the-constant.md`: the cube behind the constant, the Lucas numbers 29 and 47, and what is only luck.
+- `cedra_detectors.py`, `cedra_chaos.c`, `lean/Detectors.lean`, `images/inside.svg` with its program `images/make_inside.py`.
+- 6 new tests (52 total).
+
 ## 2026-12-25: when is diffraction enough?
 
 ### Added

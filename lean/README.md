@@ -9,4 +9,13 @@
 | A pair of twins with three pieces | `Pieces.three_pieces` |
 | Four different windows with one covariogram | `Pieces.four` |
 
+`Detectors.lean` checks finite steps of [What sees the twins?](../docs/what-sees-the-twins.md) and [Inside the constant](../docs/inside-the-constant.md), under the same conditions.
+
+| Statement | Lean |
+| --- | --- |
+| The pattern n, n+16, n+48 never occurs in B (the bounds 4.09 < δ < 4.1 are an assumption) | `Detectors.never_in_B` |
+| The counts 128 and 136 behind the shares 1/32 and 17/512 | `Detectors.progressions` |
+| C = √(3/2) (√2 + √3) − 2 | `Detectors.constant` |
+| The hexagonal belt of the cube: six equal sides, one plane, centred on the diagonal | `Detectors.belt_spec` |
+
 The uniqueness of the twin (Theorem G, for equal cells) and the identity behind Theorem H are checked in [Homometry](https://github.com/cedrati/Homometry/tree/main/triples/lean): `UnJumeau.un_seul_jumeau` and `Prix.passe_tout`.

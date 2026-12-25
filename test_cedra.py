@@ -13,6 +13,7 @@ from cedra import (CONJUGATES_DEC, LOG_CONJUGATES_DEC, halton, kronecker_nd, l2_
                    mismatch_positions, model_set, star_discrepancy, window_word)
 from cedra_biquadratic import CedraSolver
 from cedra_twins import differing_lags_bound, twin_sets, twin_words
+from cedra_detectors import moments, pattern_density, prime_progressions, primes_mask, progression_density, threshold
 from cedra_unique import (FOUR, RECORD, amplitude, canonical, differences, many, measured_pieces, model_word, peak_phase,
                           pieces)
 
@@ -253,6 +254,47 @@ class TestDiscrepancy(unittest.TestCase):
 
     def test_known_value(self):
         self.assertAlmostEqual(star_discrepancy([0.5]), 0.5)
+
+
+class TestDetectors(unittest.TestCase):
+    A, B = twin_sets(10)
+
+    def test_forbidden_pattern(self):
+        self.assertEqual(pattern_density(self.B, (0, 16, 48)), 0)
+        self.assertAlmostEqual(float(pattern_density(self.A, (0, 16, 48))), 0.02255, places=5)
+        s, w = primes_mask(200_000), model_word(self.B, 32, 200_000)
+        self.assertFalse(any(w[p - 1] and w[p + 15] and w[p + 47] for p in range(2, 199_000) if s[p]))
+
+    def test_progressions(self):
+        self.assertEqual(progression_density(self.A), Fraction(1, 32))
+        self.assertEqual(progression_density(self.B), Fraction(17, 512))
+        shares = []
+        for points in (self.A, self.B):
+            total, inside = prime_progressions(model_word(points, 32, 20_000), 20_000)
+            shares.append(inside / total)
+        self.assertLess(shares[0], shares[1])
+
+    def test_electron(self):
+        a, b = moments(self.A, 1, 9), moments(self.B, 1, 9)
+        self.assertEqual(a[:8], b[:8])
+        self.assertEqual(b[8] - a[8], 18 * (2 * pattern_density(self.B, (0, 1, 3)) - pattern_density(self.A, (0, 1, 3))))
+        self.assertAlmostEqual(float(b[8] - a[8]), 0.15694, places=5)
+
+    def test_standard_map(self):
+        self.assertAlmostEqual(threshold(55, 89), 0.97165, places=4)
+        self.assertAlmostEqual(threshold(29, 47), 0.96643, places=4)
+
+    def test_cube(self):
+        c = float(CEDRA_DEC)
+        self.assertAlmostEqual(c + 2, math.sqrt(1.5) * (math.sqrt(2) + math.sqrt(3)), places=12)
+        self.assertAlmostEqual(4 * (c + 2) ** 4 - 60 * (c + 2) ** 2 + 9, 0, places=9)
+
+    def test_lucas(self):
+        a, b = 1, 3
+        for _ in range(6):
+            a, b = b, a + b
+        self.assertEqual((a, b), (29, 47))
+        self.assertAlmostEqual(float(47 * ALPHA_DEC), 29 - 0.000707, places=6)
 
 
 class TestSolver(unittest.TestCase):

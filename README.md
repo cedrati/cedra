@@ -43,7 +43,19 @@ The two can also be made as close as we like: 98 % of their points in common, or
 
 **So when is diffraction enough?** It depends on the window. With one piece, like the original Cedra, it is always enough. Twins can appear from three pieces on. The twins above, in a narrower window, go exactly by two, and other windows give 4, 8, 16… quasicrystals for one diffraction. And the diffraction itself tells the number of pieces. [Read the note](docs/unique-or-not.md).
 
+**Can anything else see the difference?** Yes. X-rays look at points two by two. Prime numbers in progression look at them three by three, and they fall more often in B than in A. An electron sees it too: its density of energy levels is not the same in A and in B. **One image, two materials.** [Read the note](docs/what-sees-the-twins.md).
+
 The windows come from a sister project, [Homometry](https://github.com/cedrati/Homometry), which studies finite sets with the same distances. The two projects were started separately and met here.
+
+## Inside the constant
+
+The constant was made up. It still hides a cube: **C = the long diagonal + half of the belt around it − two edges.** And a sunflower that turns by ln C, instead of the golden ratio, grows 47 clear arms.
+
+<p align="center">
+  <img src="images/inside.svg" alt="Left: a cube, its long diagonal and the hexagon that cuts it in the middle. Right: a sunflower of 1,500 seeds with 47 arms." width="820">
+</p>
+
+29 and 47 are Lucas numbers, the sister sequence of Fibonacci: Cedra starts with one and leaves with the other. [Read the note](docs/inside-the-constant.md).
 
 ## Main results
 
@@ -64,8 +76,12 @@ Cedra is algebraic of degree 4: C = √3 + (3/2)√2 − 2. The table lists what
 | 11 | **Theorem F.** A quasicrystal whose window is one interval, like the original Cedra, has no twin | Proven; in Lean for equal cells | [when is diffraction enough](docs/unique-or-not.md) |
 | 12 | **Theorem G.** In a window smaller than a third of the circle, the twins of Theorem E have no other twin | Proven, using Smyth's theorem; in Lean for equal cells | [when is diffraction enough](docs/unique-or-not.md) |
 | 13 | **Theorem H.** Between the twins, each peak keeps its intensity and turns by an explicit angle, given by the tile of the plastic number | Proven, verified to N = 10<sup>6</sup> | [when is diffraction enough](docs/unique-or-not.md) |
-| 14 | {n ln C} is about 5 times *less* uniform than {n/φ} at N = 10<sup>5</sup> | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
-| 15 | The continued fraction of ln C looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
+| 14 | **Theorem I.** Among the progressions p, p+d, p+2d of primes, the share that lies in A tends to 1/32, and in B to 17/512 | Proven, using classical theorems on primes; the count of cells in Lean | [what sees the twins](docs/what-sees-the-twins.md) |
+| 15 | **Theorem J.** An electron has different densities of states on A and on B, at every strength. The first eight moments agree, the ninth does not | Proven, moments computed exactly | [what sees the twins](docs/what-sees-the-twins.md#an-electron-on-the-chain) |
+| 16 | C + 2 = √(3/2) · (√2 + √3): the diagonal of a cube plus half of its hexagonal belt | Proven, in Lean | [inside the constant](docs/inside-the-constant.md) |
+| 17 | In the standard map, the curve of Cedra breaks near K = 0.935, before the golden one (0.9716) | Measured | [the edge of chaos](docs/what-sees-the-twins.md#the-edge-of-chaos) |
+| 18 | {n ln C} is about 5 times *less* uniform than {n/φ} at N = 10<sup>5</sup> | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
+| 19 | The continued fraction of ln C looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
 
 ## Why it looks golden
 
@@ -171,14 +187,17 @@ cedra_near_periods.py        Theorems A and B, N = 10^6
 cedra_diffraction.py         Theorem C: Bragg peaks, total intensity, autocorrelation
 cedra_twins.py               Theorem E: two quasicrystals with one diffraction
 cedra_unique.py              Theorems F, G, H: pieces of the window, phases, number of twins
+cedra_detectors.py           Theorems I and J: primes and electrons on the twins, standard map
+cedra_chaos.c                Standard map in quadruple precision (gcc)
 cedra_sadic.py               S-adic construction, comparison with the Fibonacci word
 cedra_multidim.py            Theorem D: Galois conjugates, 2D and 4D discrepancy
 cedra_littlewood.py          Littlewood products, explicit witnesses along the convergents
 cedra_continued_fraction.py  Continued fraction statistics of ln C
 cedra_benchmark.py           1D discrepancy, chi-squared and autocorrelation benchmark
 cedra_biquadratic.py         Side utility: scale-invariant solver for ax^4 + bx^2 + c = 0
-test_cedra.py                Unit tests (46)
+test_cedra.py                Unit tests (52)
 images/make_twins.py         Draws the figure of this page from the data
+images/make_inside.py        Draws the cube and the sunflower
 images/make_lemon.py         Draws the blue lemon, with pencil strokes spaced by Cedra
 docs/                        Mathematical notes with proofs
 lean/                        Lean 4 proofs for windows made of equal cells
