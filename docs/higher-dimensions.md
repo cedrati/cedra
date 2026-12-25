@@ -2,7 +2,7 @@
 
 *Olivier Cedrati, November 2026*
 
-A one-dimensional Kronecker sequence cannot fill the square: the pairs $(\{n\alpha\}, \{(n+1)\alpha\})$ lie on two lines. To sample in $d$ dimensions one needs $d$ numbers $\theta_1, \dots, \theta_d$ such that $1, \theta_1, \dots, \theta_d$ are linearly independent over $\mathbb{Q}$. Cedra comes with natural partners, its **Galois conjugates**. This note proves that their logarithms are independent, using a prime number hidden in the minimal polynomial, and then measures honestly how good the resulting point sets are. Numbers are reproduced by [`cedra_multidim.py`](../cedra_multidim.py) and covered by [`test_cedra.py`](../test_cedra.py).
+A one-dimensional Kronecker sequence cannot fill the square: the pairs $(\lbrace n\alpha\rbrace, \lbrace(n+1)\alpha\rbrace)$ lie on two lines. To sample in $d$ dimensions one needs $d$ numbers $\theta_1, \dots, \theta_d$ such that $1, \theta_1, \dots, \theta_d$ are linearly independent over $\mathbb{Q}$. Cedra comes with natural partners, its **Galois conjugates**. This note proves that their logarithms are independent, using a prime number hidden in the minimal polynomial, and then measures honestly how good the resulting point sets are. Numbers are reproduced by [`cedra_multidim.py`](../cedra_multidim.py) and covered by [`test_cedra.py`](../test_cedra.py).
 
 ## The Galois orbit
 
@@ -19,7 +19,7 @@ $C$ lives in $K = \mathbb{Q}(\sqrt{2}, \sqrt{3})$, whose Galois group has four e
 
 $$\boxed{\ 1,\ \ln\lvert C_1\rvert,\ \ln\lvert C_2\rvert,\ \ln\lvert C_3\rvert,\ \ln\lvert C_4\rvert \text{ are linearly independent over } \mathbb{Q}\ }$$
 
-Consequently, by Weyl's criterion, the sequence $\big(\{n \ln\lvert C_1\rvert\}, \dots, \{n \ln\lvert C_4\rvert\}\big)$ is equidistributed in $[0,1)^4$, and so is every sub-family in lower dimension.
+Consequently, by Weyl's criterion, the sequence $\big(\lbrace n \ln\lvert C_1\rvert\rbrace, \dots, \lbrace n \ln\lvert C_4\rvert\rbrace\big)$ is equidistributed in $[0,1)^4$, and so is every sub-family in lower dimension.
 
 ### The prime 167
 
@@ -78,26 +78,26 @@ R2 comes from a cubic field, so the pair is provably badly approximable (Perron,
 ## Littlewood products
 
 The **Littlewood conjecture** (1930s, open) states that for every pair $(a, b)$,
-$$\inf_{n \ge 1}\ n\,\lVert na\rVert\,\lVert nb\rVert = 0.$$
+$$\inf_{n \ge 1}\ n\thinspace\lVert na\rVert\thinspace\lVert nb\rVert = 0.$$
 It is known for almost every pair (Gallagher), the possible exceptions form a set of Hausdorff dimension 0 (Einsiedler, Katok, Lindenstrauss), and it holds automatically when $a$ or $b$ is not badly approximable. Explicit pairs for which it is proven are rare (de Mathan, Adamczewski–Bugeaud).
 
 For the Cedra pair $a = \ln C_1$, $b = \ln\lvert C_2\rvert$, the conjecture would follow from the unboundedness of the partial quotients of $\ln C$, which is expected but not known. What can be done is to exhibit explicit witnesses. For $n = q_k$, a convergent denominator of $a$,
-$$q_k \lVert q_k a\rVert\, \lVert q_k b\rVert \;<\; \frac{\lVert q_k b\rVert}{a_{k+1}} \;\le\; \frac{1}{2\,a_{k+1}},$$
+$$q_k \lVert q_k a\rVert\thinspace\lVert q_k b\rVert \thickspace<\thickspace\frac{\lVert q_k b\rVert}{a_{k+1}} \thickspace\le\thickspace\frac{1}{2\thinspace a_{k+1}},$$
 so every large partial quotient produces a small Littlewood product.
 
 **Brute force** up to $n = 10^7$: the best value for the Cedra pair is already reached at $n = 47$ ($2.1 \times 10^{-3}$, thanks to $a_8 = 29$), and nothing better appears up to $10^7$. R2 reaches $1.2 \times 10^{-4}$ and $(\sqrt{2}, \sqrt{3})$ reaches $1.8 \times 10^{-3}$.
 
 **Along the convergents** (computed with 6 000 digits, so every value is certified):
 
-| $k$ | digits of $n = q_k$ | $n\,\lVert na\rVert\,\lVert nb\rVert$ | cause |
+| $k$ | digits of $n = q_k$ | $n\thinspace\lVert na\rVert\thinspace\lVert nb\rVert$ | cause |
 |---|---|---|---|
 | 7 | 2 ($n = 47$) | $2.1 \times 10^{-3}$ | $a_8 = 29$ |
 | 30 | 14 | $2.6 \times 10^{-4}$ | |
-| 135 | 67 | $2.6 \times 10^{-5}$ | $a_{136} = 8\,388$ |
+| 135 | 67 | $2.6 \times 10^{-5}$ | $a_{136} = 8\thinspace388$ |
 | 748 | 379 | $1.5 \times 10^{-5}$ | |
-| 4090 | 2 117 | $\mathbf{1.5 \times 10^{-7}}$ | $a_{4091} = 73\,852$ |
+| 4090 | 2 117 | $\mathbf{1.5 \times 10^{-7}}$ | $a_{4091} = 73\thinspace852$ |
 
-So there is an explicit integer $n$ with 2 117 digits such that $n\,\lVert n \ln C_1\rVert\,\lVert n \ln\lvert C_2\rvert\rVert < 1.5 \times 10^{-7}$. This is evidence for the conjecture on this pair, not a proof: a proof would need infinitely many such witnesses with values tending to 0. Reproduced by [`cedra_littlewood.py`](../cedra_littlewood.py).
+So there is an explicit integer $n$ with 2 117 digits such that $n\thinspace\lVert n \ln C_1\rVert\thinspace\lVert n \ln\lvert C_2\rvert\rVert < 1.5 \times 10^{-7}$. This is evidence for the conjecture on this pair, not a proof: a proof would need infinitely many such witnesses with values tending to 0. Reproduced by [`cedra_littlewood.py`](../cedra_littlewood.py).
 
 ## Conclusion
 

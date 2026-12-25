@@ -10,7 +10,7 @@ That windows with the same covariogram give model sets with the same diffraction
 
 Let $s \ge 10$, and let $K$ be the set formed by $0$, the integers from $3$ to $s-4$, and $s-1, s, s+5$. Put
 
-$$A = K \cup \{1, s+1\}, \qquad B = K \cup \{s-2, s+4\}.$$
+$$A = K \cup \lbrace1, s+1\rbrace, \qquad B = K \cup \lbrace s-2, s+4\rbrace.$$
 
 These sets have $s$ points and diameter $s + 5$. They have the same multiset of differences, and they are not related by a shift or a reflection (proved in Homometry, note 04, and checked there in Lean).
 
@@ -18,7 +18,7 @@ Cut the circle into $2(s+6)$ cells of width $e = 1/(2(s+6))$, and take the windo
 
 $$W_A = \bigcup_{a \in A} [ae, (a+1)e), \qquad W_B = \bigcup_{b \in B} [be, (b+1)e).$$
 
-The twins are $\Lambda_A = \{n : \{n\alpha\} \in W_A\}$ and $\Lambda_B = \{n : \{n\alpha\} \in W_B\}$, with $\alpha = \ln C$. Both have density $se$.
+The twins are $\Lambda_A = \lbrace n : \lbrace n\alpha\rbrace\in W_A\rbrace$ and $\Lambda_B = \lbrace n : \lbrace n\alpha\rbrace\in W_B\rbrace$, with $\alpha = \ln C$. Both have density $se$.
 
 ## Theorem E
 
@@ -45,7 +45,7 @@ It remains to see that $M \le 120$. By the tiling identity of Homometry (note 20
 
 ## The smallest twins ($s = 10$)
 
-$A = \{0,1,3,4,5,6,9,10,11,15\}$, $B = \{0,3,4,5,6,8,9,10,14,15\}$, $e = 1/32$.
+$A = \lbrace0,1,3,4,5,6,9,10,11,15\rbrace$, $B = \lbrace0,3,4,5,6,8,9,10,14,15\rbrace$, $e = 1/32$.
 
 ```
 Λ_A:    7 10 13    17 18 20 23 26    31 33 36    41 44    54 57 60    64 65 67 70 73    78 80
