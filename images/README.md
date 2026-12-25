@@ -1,11 +1,12 @@
 # Cedra visualizations
 
-`twins.svg` is drawn from the data by `make_twins.py` (December 2026). The other figures come from the first exploration of the constant (June 2025).
+`twins.svg` and `inside.svg` are drawn from the data by `make_twins.py` and `make_inside.py` (December 2026). The other figures come from the first exploration of the constant (June 2025).
 
 ## Files
 
 - `lemon.svg`: a blue lemon, the emblem of the project, drawn by `make_lemon.py`
 - `twins.svg`: two different quasicrystals and their common diffraction pattern
+- `inside.svg`: the cube behind the constant and the sunflower with 47 arms, drawn by `make_inside.py`
 - `Distribution.PNG`: histogram of the Kronecker sequence X_n = {n ln C}
 - `Chaos_Order.PNG`: X_n compared with (n - ln C) mod 1, which is constant because n is an integer
 - `Transformation_field.PNG`: linear transformation field based on C

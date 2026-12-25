@@ -133,4 +133,4 @@ Cedra follows the golden ratio up to 8/13, then falls. **Its curve breaks near $
 - S. Hesseling, F. Ramírez, [*Duffin–Schaeffer examples, real residue systems, and Bohr-set primes*](https://arxiv.org/abs/2602.23511) (2026), and S. Jain, [*Additive problems with primes from a thin Bohr set*](https://arxiv.org/abs/2508.12139) (2025): primes selected by a rotation, and their progressions. Abstracts only.
 - N. Macé, A. Jagannathan, F. Piéchon, [*Gap structure of 1D cut and project Hamiltonians*](https://arxiv.org/abs/1704.06463) (2017): gaps and their labels. Abstract only.
 - U. Grimm, M. Baake, [*Homometric point sets and inverse problems*](https://arxiv.org/abs/0808.0094) (2008): model sets with one diffraction. Read in part.
-- J. Bourgain, *On $\Lambda(p)$-subsets of squares*, Israel J. Math. 67 (1989), and B. Green, *Roth's theorem in the primes*, Ann. of Math. 161 (2005): the estimate used for Theorem I. Not read directly.
+- J. Bourgain, *On Λ(p)-subsets of squares*, Israel J. Math. 67 (1989), and B. Green, *Roth's theorem in the primes*, Ann. of Math. 161 (2005): the estimate used for Theorem I. Not read directly.
