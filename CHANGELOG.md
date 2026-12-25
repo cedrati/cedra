@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: one tile holds the four numbers
+
+### Added
+- `docs/inside-the-constant.md`, section 4: the hexagonal tiling of the space of velocities, and the triangle 90°, 45°, 30° behind the constant.
+- `lean/Detectors.lean`: `key`. `images/key.svg`, drawn by `images/make_key.py`; 1 new test (55 total).
+
 ## 2026-12-25: the constant in spacetime
 
 ### Added

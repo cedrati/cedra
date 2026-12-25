@@ -102,6 +102,21 @@ theorem golden_speed {g v : ℝ} (hg : g ^ 2 + g = 1) (g0 : 0 < g) (v0 : 0 < v) 
 theorem grid (x t : ℤ) : (5 * x + 12 * t) ^ 2 - 6 * (2 * x + 5 * t) ^ 2 = x ^ 2 - 6 * t ^ 2 ∧
     (5 * (5 * x + 12 * t) - 12 * (2 * x + 5 * t) = x ∧ 5 * (2 * x + 5 * t) - 2 * (5 * x + 12 * t) = t) := by
   refine ⟨by ring, by ring, by ring⟩
+/-- **The key.** Velocities are unit vectors `(energy; momentum)` of spacetime; the slowing of clocks between two of them is
+`energy * energy - momentum · momentum`. The six corners have energy `√3` and momentum `√2`, 60 degrees apart. Between
+neighbouring corners it is `2`; between the centre and the middle of a side (the normalised sum) it is `√2`, which is the
+speed `√(1/2)`; and the right triangle centre, middle, corner obeys Pythagoras: `√2 * √(3/2) = √3`. -/
+theorem key : √3 * √3 - (√2 * √2 * (1 / 2) + 0 * (√2 * (√3 / 2))) = 2 ∧ (√3 + √3) / √(2 + 2 * 2) = √2 ∧
+    √(1 - 1 / √2 ^ 2) = √(1 / 2) ∧ √2 * √(3 / 2) = √3 := by
+  have h2 : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have h3 : √3 * √3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have p3 : 0 < √3 := Real.sqrt_pos.2 (by norm_num)
+  have p2 : 0 < √2 := Real.sqrt_pos.2 (by norm_num)
+  have six : √(2 + 2 * 2) = √2 * √3 := by rw [← Real.sqrt_mul (by norm_num)]; norm_num
+  refine ⟨by linear_combination h3 - h2 / 2, ?_, ?_, ?_⟩
+  · rw [six, div_eq_iff (by positivity)]; linear_combination (-√3) * h2
+  · rw [Real.sq_sqrt (by norm_num)]; norm_num
+  · rw [← Real.sqrt_mul (by norm_num)]; norm_num
 end Detectors
 #print axioms Detectors.never_in_B
 #print axioms Detectors.progressions
@@ -110,3 +125,4 @@ end Detectors
 #print axioms Detectors.trip
 #print axioms Detectors.golden_speed
 #print axioms Detectors.grid
+#print axioms Detectors.key

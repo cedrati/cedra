@@ -2,7 +2,7 @@
 
 *Olivier Cedrati, with Claude (Anthropic), December 2026*
 
-$C = \sqrt3 + \sqrt2 + \sqrt{1/2} - 2$ was made up for fun. Does it hide something? This note opens it. It finds a cube, a pair of Lucas numbers, and a trip through spacetime. It also says what is only luck.
+$C = \sqrt3 + \sqrt2 + \sqrt{1/2} - 2$ was made up for fun. Does it hide something? This note opens it. It finds a cube, a pair of Lucas numbers, a trip through spacetime, and one tile that holds the four numbers of the formula. It also says what is only luck.
 
 <p align="center">
   <img src="../images/inside.svg" alt="Left: a cube with its long diagonal in blue, and the hexagon that cuts it in the middle in red. Right: a sunflower of 1,500 seeds with 47 clear arms." width="820">
@@ -92,11 +92,51 @@ It sends whole numbers to whole numbers, and so does its inverse. So the grid of
 
 *Status.* The trip, the golden speed and the grid are checked in Lean (`trip`, `golden_speed`, `grid`). All this is textbook relativity read in the cube: any two numbers with $a^2 - b^2 = 1$ give such a trip. It says nothing new about physics. We have not found the golden speed stated in this way, but our search was short. Quasicrystals in spacetime itself were built in 2026 by L. Boyle and S. Mygdalas ([*Spacetime quasicrystals*](https://arxiv.org/abs/2601.07769), abstract only). They are self-similar; the word of Cedra [is not](sturmian-sadic.md#what-transcendence-buys).
 
-## 4. What is only luck
+## 4. One tile holds the four numbers
+
+The last section explained $C + 2$, and left the final − 2 aside. There is a figure where the four terms of the made-up formula all have a place.
+
+<p align="center">
+  <img src="../images/key.svg" alt="A disc tiled by curved hexagons, four at each corner. In the central hexagon, a line to a corner, a line to the middle of a side, and one side are drawn." width="640">
+</p>
+
+**The space of velocities.** Take all the possible velocities in a plane. The centre of the disc is an observer at rest, and the edge is the speed of light. The natural distance between two velocities is their relative rapidity, and with this distance the disc is a *hyperbolic plane*. It can be tiled by regular hexagons with **four at each corner**, which is impossible on a flat floor.
+
+Between two velocities, clocks slow down by a factor $\gamma$. In one hexagon:
+
+| from | to | what is read | value |
+|---|---|---|---|
+| the centre | a corner | the slowing of clocks | $\sqrt3$ |
+| the centre | the middle of a side | the slowing of clocks | $\sqrt2$ |
+| the centre | the middle of a side | the speed | $\sqrt{1/2}$ |
+| a corner | the next corner | the slowing of clocks | $2$ |
+
+> $C = \sqrt3 + \sqrt2 + \sqrt{1/2} - 2$ is written with four numbers of this one tile.
+
+*Proof.* In the tiling with $p$ sides and $q$ tiles at each corner, the hyperbolic cosine of the distance is $\cot\frac{\pi}{p}\cot\frac{\pi}{q}$ from the centre to a corner, $\cos\frac{\pi}{q} / \sin\frac{\pi}{p}$ to the middle of a side, and this cosine is $\gamma$. For $p = 6$ and $q = 4$ this gives $\sqrt3$ and $\sqrt2$. The speed for $\gamma = \sqrt2$ is $\sqrt{1 - 1/2}$. Two neighbouring corners have energy $\sqrt3$ and momentum $\sqrt2$, 60° apart, so between them $\gamma = 3 - 2\cos 60° = 2$. $\square$
+
+We tried all the tilings with $p$ and $q$ up to 59. This is the only one with $\sqrt3$ and $\sqrt2$ at these places.
+
+**The key is one triangle.** Cut the hexagon into 12 equal pieces. Each is a triangle with angles 90°, 45° and 30° (in gold). In this geometry Pythagoras multiplies instead of adding, and for this triangle it says
+
+$$\sqrt2 \cdot \sqrt{3/2} = \sqrt3.$$
+
+This is the first step of the proof of section 1, and it is where the factor $\sqrt{3/2}$ of $C + 2$ comes from: it is the slowing of clocks along the third side. The angles 45° and 30° are those of a square and of a hexagon: the face and the belt of the cube.
+
+M. C. Escher used the same tiling for his print *Circle Limit I*, according to [D. Dunham](https://www.d.umn.edu/~ddunham/notices/paper.html).
+
+**Two smaller locks.** The same angles open other doors.
+
+- $\sqrt2 + \sqrt3 = 2\cos 45° + 2\cos 30°$. This is the highest energy of an electron that hops on a small grid of 3 by 5 sites.
+- The golden ship of section 3 has energy $\sqrt\varphi$ and momentum $1/\sqrt\varphi$ for a mass 1. This right triangle has the shape of *Kepler's triangle*, whose sides are $1, \sqrt\varphi, \varphi$.
+
+*Status.* The four numbers and the product are checked in Lean (`key`). The formulas for the tilings are classical. Tilings of the space of velocities were studied by C. Criado and N. Alamo ([*Relativistic kinematic honeycombs*](https://link.springer.com/article/10.1023/A:1021264527657), 2002, abstract only). The four numbers are in the tile, but **we know no reason to add them in this way**: $\sqrt2$, $\sqrt3$ and 2 are frequent in figures made of squares and hexagons.
+
+## 5. What is only luck
 
 - **The golden look.** $\ln C$ and $1/\varphi$ differ by 0.00103. We listed the numbers $p\sqrt3 + q\sqrt2 + r\sqrt{1/2} + d$, with $p, q, r, d$ from $-2$ to $2$, between 1.5 and 2.2. There are 41 formulas, and $C$ is the closest to the golden ratio among them. But in a list like this one, we expect about 0.2 formula that close. It is a nice find, not a mystery.
 - **Lucas.** A number that starts with six 1s has a 3 next about once in twelve, and then a quotient of 29 or more once in twenty or thirty.
 - **Other constants.** We looked for simple relations between $C$, or $\ln C$, and 15 famous constants ($\pi$, $e$, $\varphi$, the plastic number, $\zeta(3)$…). The best ones are off by 0.0002. Random numbers do just as well. So there is no sign of a hidden link.
 - **An exact link with the golden ratio is impossible.** $\ln C$ is transcendental, and $1/\varphi$ is algebraic.
 
-The cube is another matter: it is exact. But a formula made of $\sqrt2$, $\sqrt3$ and $\sqrt{1/2}$ was likely to speak of a cube, where these lengths live. The surprise is that they fit into one simple figure.
+The cube and the tile are another matter: they are exact. But a formula made of $\sqrt2$, $\sqrt3$ and $\sqrt{1/2}$ was likely to speak of squares, cubes and hexagons, where these numbers live. The surprise is that they fit into such simple figures.

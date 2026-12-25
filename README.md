@@ -55,7 +55,15 @@ The constant was made up. It still hides a cube: **C = the long diagonal + half 
   <img src="images/inside.svg" alt="Left: a cube, its long diagonal and the hexagon that cuts it in the middle. Right: a sunflower of 1,500 seeds with 47 arms." width="820">
 </p>
 
-29 and 47 are Lucas numbers, the sister sequence of Fibonacci: Cedra starts with one and leaves with the other. The same cube can be read as a trip through spacetime: C + 2 is the moment when Earth sees a ship arrive. Try other speeds for the same distance on board: the arrival seen first is at 1/φ of the speed of light, **the golden ratio's number**. [Read the note](docs/inside-the-constant.md).
+29 and 47 are Lucas numbers, the sister sequence of Fibonacci: Cedra starts with one and leaves with the other. The same cube can be read as a trip through spacetime: C + 2 is the moment when Earth sees a ship arrive. Try other speeds for the same distance on board: the arrival seen first is at 1/φ of the speed of light, **the golden ratio's number**.
+
+**The four numbers √3, √2, √½ and 2 even fit in a single tile**, in the tiling of the space of velocities by hexagons, four at each corner:
+
+<p align="center">
+  <img src="images/key.svg" alt="A disc tiled by curved hexagons. In the central one, a line to a corner is marked √3, a line to the middle of a side √2 and √½, and a side 2." width="560">
+</p>
+
+[Read the note](docs/inside-the-constant.md).
 
 ## Main results
 
@@ -80,9 +88,10 @@ Cedra is algebraic of degree 4: C = √3 + (3/2)√2 − 2. The table lists what
 | 15 | **Theorem J.** An electron has different densities of states on A and on B, at every strength. The first eight moments agree, the ninth does not | Proven, moments computed exactly | [what sees the twins](docs/what-sees-the-twins.md#an-electron-on-the-chain) |
 | 16 | C + 2 = √(3/2) · (√2 + √3): the diagonal of a cube plus half of its hexagonal belt | Proven, in Lean | [inside the constant](docs/inside-the-constant.md) |
 | 17 | For a distance that measures 1 on board, Earth sees a ship arrive first when its speed is 1/φ of the speed of light | Proven, in Lean | [inside the constant](docs/inside-the-constant.md#3-the-cube-is-also-a-trip-through-spacetime) |
-| 18 | In the standard map, the curve of Cedra breaks near K = 0.935, before the golden one (0.9716) | Measured | [the edge of chaos](docs/what-sees-the-twins.md#the-edge-of-chaos) |
-| 19 | {n ln C} is about 5 times *less* uniform than {n/φ} at N = 10<sup>5</sup> | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
-| 20 | The continued fraction of ln C looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
+| 18 | The slowing of clocks in the hexagonal tile of velocities is √3 to a corner, √2 to a side (at the speed √½), and 2 between corners | Proven, in Lean | [inside the constant](docs/inside-the-constant.md#4-one-tile-holds-the-four-numbers) |
+| 19 | In the standard map, the curve of Cedra breaks near K = 0.935, before the golden one (0.9716) | Measured | [the edge of chaos](docs/what-sees-the-twins.md#the-edge-of-chaos) |
+| 20 | {n ln C} is about 5 times *less* uniform than {n/φ} at N = 10<sup>5</sup> | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
+| 21 | The continued fraction of ln C looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
 
 ## Why it looks golden
 
@@ -197,10 +206,11 @@ cedra_littlewood.py          Littlewood products, explicit witnesses along the c
 cedra_continued_fraction.py  Continued fraction statistics of ln C
 cedra_benchmark.py           1D discrepancy, chi-squared and autocorrelation benchmark
 cedra_biquadratic.py         Side utility: scale-invariant solver for ax^4 + bx^2 + c = 0
-test_cedra.py                Unit tests (54)
+test_cedra.py                Unit tests (55)
 images/make_twins.py         Draws the figure of this page from the data
 images/make_inside.py        Draws the cube and the sunflower
 images/make_spacetime.py     Draws the trip and the golden speed
+images/make_key.py           Draws the tiling of the space of velocities
 images/make_lemon.py         Draws the blue lemon, with pencil strokes spaced by Cedra
 docs/                        Mathematical notes with proofs
 lean/                        Lean 4 proofs for windows made of equal cells

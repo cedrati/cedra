@@ -303,6 +303,18 @@ class TestDetectors(unittest.TestCase):
         self.assertEqual(best, 618)
         self.assertAlmostEqual(seen(g), g ** -2.5, places=12)
 
+    def test_tile(self):
+        def tile(p, q):
+            return (1 / (math.tan(math.pi / p) * math.tan(math.pi / q)), math.cos(math.pi / q) / math.sin(math.pi / p),
+                    2 * (math.cos(math.pi / p) / math.sin(math.pi / q)) ** 2 - 1)
+        for x, y in zip(tile(6, 4), (math.sqrt(3), math.sqrt(2), 2)):
+            self.assertAlmostEqual(x, y, places=12)
+        same = [(p, q) for p in range(3, 60) for q in range(3, 60) if (p - 2) * (q - 2) > 4
+                and abs(tile(p, q)[0] - math.sqrt(3)) < 1e-9 and abs(tile(p, q)[1] - math.sqrt(2)) < 1e-9]
+        self.assertEqual(same, [(6, 4)])
+        corner, middle, side = tile(6, 4)
+        self.assertAlmostEqual(corner + middle + math.sqrt(1 - 1 / middle ** 2) - side, float(CEDRA_DEC), places=12)
+
     def test_lucas(self):
         a, b = 1, 3
         for _ in range(6):

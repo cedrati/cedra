@@ -8,6 +8,7 @@
 - `twins.svg`: two different quasicrystals and their common diffraction pattern
 - `inside.svg`: the cube behind the constant and the sunflower with 47 arms, drawn by `make_inside.py`
 - `spacetime.svg`: the trip behind the constant and the golden speed, drawn by `make_spacetime.py`
+- `key.svg`: the tiling of the space of velocities, drawn by `make_key.py`
 - `Distribution.PNG`: histogram of the Kronecker sequence X_n = {n ln C}
 - `Chaos_Order.PNG`: X_n compared with (n - ln C) mod 1, which is constant because n is an integer
 - `Transformation_field.PNG`: linear transformation field based on C
