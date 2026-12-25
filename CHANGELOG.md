@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25: the constant in spacetime
+
+### Added
+- `docs/inside-the-constant.md`, section 3: the cube as a trip through spacetime, the golden speed, a grid shared by two observers, the circle as Misner space.
+- `lean/Detectors.lean`: `trip`, `golden_speed`, `grid`.
+- `images/spacetime.svg`, drawn by `images/make_spacetime.py`; 2 new tests (54 total).
+
 ## 2026-12-25: what sees the twins, and what the constant hides
 
 ### Added

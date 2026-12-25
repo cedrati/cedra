@@ -289,6 +289,20 @@ class TestDetectors(unittest.TestCase):
         self.assertAlmostEqual(c + 2, math.sqrt(1.5) * (math.sqrt(2) + math.sqrt(3)), places=12)
         self.assertAlmostEqual(4 * (c + 2) ** 4 - 60 * (c + 2) ** 2 + 9, 0, places=9)
 
+    def test_trip(self):
+        v = math.sqrt(2 / 3)
+        gamma = 1 / math.sqrt(1 - v * v)
+        self.assertAlmostEqual(gamma / v + gamma, float(CEDRA_DEC) + 2, places=12)
+        self.assertAlmostEqual(math.sqrt((1 + v) / (1 - v)), math.sqrt(2) + math.sqrt(3), places=12)
+
+    def test_golden_speed(self):
+        def seen(v):
+            return math.sqrt((1 + v) / (1 - v)) / v
+        g = (math.sqrt(5) - 1) / 2
+        best = min(range(1, 1000), key=lambda k: seen(k / 1000))
+        self.assertEqual(best, 618)
+        self.assertAlmostEqual(seen(g), g ** -2.5, places=12)
+
     def test_lucas(self):
         a, b = 1, 3
         for _ in range(6):

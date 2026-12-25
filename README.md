@@ -55,7 +55,7 @@ The constant was made up. It still hides a cube: **C = the long diagonal + half 
   <img src="images/inside.svg" alt="Left: a cube, its long diagonal and the hexagon that cuts it in the middle. Right: a sunflower of 1,500 seeds with 47 arms." width="820">
 </p>
 
-29 and 47 are Lucas numbers, the sister sequence of Fibonacci: Cedra starts with one and leaves with the other. [Read the note](docs/inside-the-constant.md).
+29 and 47 are Lucas numbers, the sister sequence of Fibonacci: Cedra starts with one and leaves with the other. The same cube can be read as a trip through spacetime: C + 2 is the moment when Earth sees a ship arrive. Try other speeds for the same distance on board: the arrival seen first is at 1/φ of the speed of light, **the golden ratio's number**. [Read the note](docs/inside-the-constant.md).
 
 ## Main results
 
@@ -79,9 +79,10 @@ Cedra is algebraic of degree 4: C = √3 + (3/2)√2 − 2. The table lists what
 | 14 | **Theorem I.** Among the progressions p, p+d, p+2d of primes, the share that lies in A tends to 1/32, and in B to 17/512 | Proven, using classical theorems on primes; the count of cells in Lean | [what sees the twins](docs/what-sees-the-twins.md) |
 | 15 | **Theorem J.** An electron has different densities of states on A and on B, at every strength. The first eight moments agree, the ninth does not | Proven, moments computed exactly | [what sees the twins](docs/what-sees-the-twins.md#an-electron-on-the-chain) |
 | 16 | C + 2 = √(3/2) · (√2 + √3): the diagonal of a cube plus half of its hexagonal belt | Proven, in Lean | [inside the constant](docs/inside-the-constant.md) |
-| 17 | In the standard map, the curve of Cedra breaks near K = 0.935, before the golden one (0.9716) | Measured | [the edge of chaos](docs/what-sees-the-twins.md#the-edge-of-chaos) |
-| 18 | {n ln C} is about 5 times *less* uniform than {n/φ} at N = 10<sup>5</sup> | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
-| 19 | The continued fraction of ln C looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
+| 17 | For a distance that measures 1 on board, Earth sees a ship arrive first when its speed is 1/φ of the speed of light | Proven, in Lean | [inside the constant](docs/inside-the-constant.md#3-the-cube-is-also-a-trip-through-spacetime) |
+| 18 | In the standard map, the curve of Cedra breaks near K = 0.935, before the golden one (0.9716) | Measured | [the edge of chaos](docs/what-sees-the-twins.md#the-edge-of-chaos) |
+| 19 | {n ln C} is about 5 times *less* uniform than {n/φ} at N = 10<sup>5</sup> | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
+| 20 | The continued fraction of ln C looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
 
 ## Why it looks golden
 
@@ -120,6 +121,7 @@ cd cedra
 python3 -m unittest test_cedra      # run the test suite
 python3 cedra_twins.py              # the two quasicrystals above
 python3 cedra_unique.py             # when is diffraction enough?
+python3 cedra_detectors.py          # primes, electrons, and the edge of chaos
 python3 cedra_near_periods.py       # Theorems A and B; one script per note
 ```
 
@@ -164,9 +166,9 @@ As a consequence, a finite test such as "no period in the first *N* bits" proves
 
 - **Not a random number generator.** {nα} is deterministic, strongly correlated, and its consecutive pairs lie on two lines. It must never be used for cryptography. Its very low chi-squared (χ² = 2.44 against about 19 for random data, 20 bins) means *more regular than random*, not "more random".
 - **Not the best low-discrepancy choice.** In 1D the golden ratio is optimal and Cedra is about 5 times worse. In 2D, the Cedra Galois orbit beats random sampling but not R2 or Halton; in 4D it is about as good as random (see [higher dimensions](docs/higher-dimensions.md)).
-- **No physical claim.** "Temporal quasicrystal" refers here to a discrete-time mathematical model. The term is also used in physics for driven quantum systems, with which this work makes no connection.
-- **Not special to this constant.** The twins, and most theorems here, work for any irrational rotation. What belongs to Cedra are the explicit values and the closeness to the golden ratio.
-- **Not reviewed.** No mathematician has checked the notes. Claude (Anthropic) wrote the two notes on twins and their code with the author.
+- **No physical claim.** "Temporal quasicrystal" refers here to a discrete-time mathematical model. The term is also used in physics for driven quantum systems, with which this work makes no connection. The electron and the spaceship are textbook models used to look at Cedra; they say nothing new about nature.
+- **Not special to this constant.** The twins, and most theorems here, work for any irrational rotation. What belongs to Cedra are the explicit values, the cube, and the closeness to the golden ratio.
+- **Not reviewed.** No mathematician has checked the notes. Claude (Anthropic) wrote the four notes of December 2026 (twins, when is diffraction enough, what sees the twins, inside the constant) and their code with the author.
 - **Context.** The results on near-periods, diffraction, S-adic structure and homometric twins belong to the classical theory of rotation words and model sets. The notes give self-contained proofs and explicit values for this example; they do not claim new general theorems.
 
 ## Open questions
@@ -195,9 +197,10 @@ cedra_littlewood.py          Littlewood products, explicit witnesses along the c
 cedra_continued_fraction.py  Continued fraction statistics of ln C
 cedra_benchmark.py           1D discrepancy, chi-squared and autocorrelation benchmark
 cedra_biquadratic.py         Side utility: scale-invariant solver for ax^4 + bx^2 + c = 0
-test_cedra.py                Unit tests (52)
+test_cedra.py                Unit tests (54)
 images/make_twins.py         Draws the figure of this page from the data
 images/make_inside.py        Draws the cube and the sunflower
+images/make_spacetime.py     Draws the trip and the golden speed
 images/make_lemon.py         Draws the blue lemon, with pencil strokes spaced by Cedra
 docs/                        Mathematical notes with proofs
 lean/                        Lean 4 proofs for windows made of equal cells

@@ -17,5 +17,8 @@
 | The counts 128 and 136 behind the shares 1/32 and 17/512 | `Detectors.progressions` |
 | C = √(3/2) (√2 + √3) − 2 | `Detectors.constant` |
 | The hexagonal belt of the cube: six equal sides, one plane, centred on the diagonal | `Detectors.belt_spec` |
+| The trip of section 3: Lorentz factor √3, duration 3/√2, total C + 2 | `Detectors.trip` |
+| The golden speed: the earliest arrival is at 1/φ, and only there | `Detectors.golden_speed` |
+| The change of speed that keeps the grid of integer points | `Detectors.grid` |
 
 The uniqueness of the twin (Theorem G, for equal cells) and the identity behind Theorem H are checked in [Homometry](https://github.com/cedrati/Homometry/tree/main/triples/lean): `UnJumeau.un_seul_jumeau` and `Prix.passe_tout`.

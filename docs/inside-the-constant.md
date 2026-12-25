@@ -2,7 +2,7 @@
 
 *Olivier Cedrati, with Claude (Anthropic), December 2026*
 
-$C = \sqrt3 + \sqrt2 + \sqrt{1/2} - 2$ was made up for fun. Does it hide something? This note opens it. It finds one thing in geometry and one in arithmetic, and it says what is only luck.
+$C = \sqrt3 + \sqrt2 + \sqrt{1/2} - 2$ was made up for fun. Does it hide something? This note opens it. It finds a cube, a pair of Lucas numbers, and a trip through spacetime. It also says what is only luck.
 
 <p align="center">
   <img src="../images/inside.svg" alt="Left: a cube with its long diagonal in blue, and the hexagon that cuts it in the middle in red. Right: a sunflower of 1,500 seeds with 47 clear arms." width="820">
@@ -48,7 +48,51 @@ Then comes the large quotient 29, and $\alpha$ stays very close to 29/47: $47\al
 
 **One can see it.** Place seeds on a disc as a sunflower does, but turn by $\alpha$ of a turn from one seed to the next, instead of $1/\varphi$. With the golden ratio, the spirals change all the time. With Cedra, 47 arms appear and stay, because the seed $n + 47$ falls in almost the same direction as the seed $n$: a quarter of a degree away.
 
-## 3. What is only luck
+## 3. The cube is also a trip through spacetime
+
+*Special relativity in one space dimension. The speed of light is 1.*
+
+<p align="center">
+  <img src="../images/spacetime.svg" alt="Left: a ship leaves Earth at 82 percent of the speed of light, and the light of its arrival comes back; the total time is C + 2. Right: this time as a function of the speed, with its lowest point at 1 over phi." width="820">
+</p>
+
+**The cube.** In relativity, energy² = momentum² + mass². In the cube, diagonal² = (diagonal of a face)² + edge². So the cube describes a particle of mass 1, momentum $\sqrt2$ and energy $\sqrt3$. Its speed is $v = \sqrt{2/3}$, that is 81.6 % of the speed of light.
+
+**The trip.** A ship leaves Earth at this speed. On board, the distance to the goal measures 1.
+
+- On board, lengths along the way look shorter, by the factor $\sqrt3$. So for Earth, where the goal is at rest, it is at distance $\sqrt3$: **the diagonal**.
+- The trip lasts $\sqrt3 / v = 3/\sqrt2$: **half of the belt**.
+- The light of the arrival comes back in $\sqrt3$: **the diagonal** again.
+
+> Earth sees the ship arrive after a time $3/\sqrt2 + \sqrt3 = C + 2$.
+
+So $C$ is this time minus 2, and 2 is the time that light would need to go and come back over a distance of 1. This last step mixes the length measured on board with the clock of Earth, so we do not read more into it.
+
+The number $\sqrt2 + \sqrt3$ of section 1 has a meaning too. It is the *Doppler factor* of this speed: light received from a source that comes at $v$ has its frequency multiplied by it. In general, the time above is the Doppler factor divided by the speed.
+
+**The golden speed.** Keep the distance on board equal to 1, and change the speed. A slow ship takes too long. A very fast one has a very distant goal, seen from Earth. In between, one speed is the best:
+
+> Earth sees the arrival as early as possible when the ship flies at $1/\varphi$ of the speed of light, where $\varphi$ is the golden ratio. The time is then $\varphi^{5/2} = 3.330\ldots$
+
+*Proof.* The square of the time is $T^2 = \frac{1+v}{v^2(1-v)}$. With $g = 1/\varphi$, so that $g^2 + g = 1$,
+
+$$(1+v)\thinspace g^5 - v^2(1-v) = (v - g)^2 (v + g^3).$$
+
+The right side is at least 0, and it is 0 only for $v = g$. So $T^2 \ge 1/g^5 = \varphi^5$. $\square$
+
+Nobody put the golden ratio in: it comes out of the trip. But it is the best speed of the whole family, not the speed of $C$. The ship of Cedra is faster, and arrives in 3.853 instead of 3.330. We see no link with the fact that $\ln C$ is close to $1/\varphi$.
+
+**A grid that two observers share.** Apply the change of speed of the cube twice. The speed becomes $2\sqrt6/5$, or 98 % of the speed of light, clocks run exactly 5 times slower, and the Doppler factor is the unit $5 + 2\sqrt6$. In the spacetime with the interval $x^2 - 6t^2$, this change is
+
+$$(x, t) \mapsto (5x + 12t,\ 2x + 5t).$$
+
+It sends whole numbers to whole numbers, and so does its inverse. So the grid of integer points looks exactly the same to an observer at rest and to one at 98 % of the speed of light.
+
+**The circle of Cedra as a small universe.** Speeds do not add up in relativity, but their *rapidities* do, and the rapidity is the logarithm of the Doppler factor. So $\ln C$ is the rapidity of a ship whose Doppler factor is $C$ (55 % of the speed of light), and $n \ln C$ is the rapidity after $n$ such pushes. Cedra keeps $n \ln C$ modulo 1. This is what happens in *Misner space*, a model universe where two states of motion that differ by a fixed push are declared to be the same one, here a push of rapidity 1. After 47 pushes, the ship is back to almost the same state: $C^{47} = 0.9993\thinspace e^{29}$.
+
+*Status.* The trip, the golden speed and the grid are checked in Lean (`trip`, `golden_speed`, `grid`). All this is textbook relativity read in the cube: any two numbers with $a^2 - b^2 = 1$ give such a trip. It says nothing new about physics. We have not found the golden speed stated in this way, but our search was short. Quasicrystals in spacetime itself were built in 2026 by L. Boyle and S. Mygdalas ([*Spacetime quasicrystals*](https://arxiv.org/abs/2601.07769), abstract only). They are self-similar; the word of Cedra [is not](sturmian-sadic.md#what-transcendence-buys).
+
+## 4. What is only luck
 
 - **The golden look.** $\ln C$ and $1/\varphi$ differ by 0.00103. We listed the numbers $p\sqrt3 + q\sqrt2 + r\sqrt{1/2} + d$, with $p, q, r, d$ from $-2$ to $2$, between 1.5 and 2.2. There are 41 formulas, and $C$ is the closest to the golden ratio among them. But in a list like this one, we expect about 0.2 formula that close. It is a nice find, not a mystery.
 - **Lucas.** A number that starts with six 1s has a 3 next about once in twelve, and then a quotient of 29 or more once in twenty or thirty.
