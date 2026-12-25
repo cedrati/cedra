@@ -1,7 +1,9 @@
 """Unit tests: python -m unittest test_cedra"""
 
+import cmath
 from decimal import Decimal
 from fractions import Fraction
+import math
 import random
 import unittest
 
@@ -11,6 +13,8 @@ from cedra import (CONJUGATES_DEC, LOG_CONJUGATES_DEC, halton, kronecker_nd, l2_
                    mismatch_positions, model_set, star_discrepancy, window_word)
 from cedra_biquadratic import CedraSolver
 from cedra_twins import differing_lags_bound, twin_sets, twin_words
+from cedra_unique import (FOUR, RECORD, amplitude, canonical, differences, many, measured_pieces, model_word, peak_phase,
+                          pieces)
 
 
 class TestConstant(unittest.TestCase):
@@ -198,6 +202,47 @@ class TestTwins(unittest.TestCase):
     def test_lag_bound(self):
         for size in range(10, 30):
             self.assertLessEqual(differing_lags_bound(size), Fraction(90, (size + 6) ** 2))
+
+
+class TestUnique(unittest.TestCase):
+    """When is diffraction enough? (docs/unique-or-not.md)."""
+
+    def test_near_period_counts_pieces(self):
+        for points in (range(20), *RECORD, *twin_sets(10)):
+            word = model_word(points, 64, 200000)
+            self.assertAlmostEqual(measured_pieces(word), pieces(points), delta=0.05)
+
+    def test_record_pair(self):
+        a, b = RECORD
+        self.assertEqual([pieces(a), pieces(b)], [3, 3])
+        self.assertEqual(differences(a), differences(b))
+        self.assertNotEqual(canonical(a), canonical(b))
+
+    def test_no_twin_with_one_or_two_pieces(self):
+        for width in range(1, 15):
+            groups = {}
+            for m in range(1 << (width - 1)):
+                bits = 1 | m << 1 | 1 << width
+                points = [i for i in range(width + 1) if bits >> i & 1]
+                if pieces(points) <= 2:
+                    key = tuple(sorted(differences(points).items()))
+                    groups.setdefault(key, set()).add(canonical(points))
+            self.assertTrue(all(len(g) == 1 for g in groups.values()))
+
+    def test_many(self):
+        self.assertEqual(len({canonical(s) for s in FOUR}), 4)
+        self.assertTrue(all(differences(s) == differences(FOUR[0]) for s in FOUR))
+        for k in (2, 3, 4):
+            sets = many(k)
+            self.assertEqual(len(sets), 2 ** (k - 1))
+            self.assertTrue(all(differences(s) == differences(sets[0]) for s in sets))
+
+    def test_phase_of_the_peaks(self):
+        wa, wb = (model_word(s, 64, 100000) for s in twin_sets(10))
+        for j in (1, 2, 3):
+            fa, fb = amplitude(wa, j), amplitude(wb, j)
+            self.assertAlmostEqual(abs(fa), abs(fb), delta=2e-4)
+            self.assertAlmostEqual(math.degrees(cmath.phase(fb / fa)), peak_phase(j, 64), delta=0.3)
 
 
 class TestDiscrepancy(unittest.TestCase):

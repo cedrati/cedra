@@ -76,4 +76,6 @@ $A = \{0,1,3,4,5,6,9,10,11,15\}$, $B = \{0,3,4,5,6,8,9,10,14,15\}$, $e = 1/32$.
 - Baake and Grimm: *Homometric model sets and window covariograms*, Z. Kristallogr. 222 (2007), 54–58, [arXiv:math/0610411](https://arxiv.org/abs/math/0610411). The principle behind point 1, with a planar example.
 - Deng and Moody: *How model sets can be determined by their two-point and three-point correlations*, 2009, [arXiv:0901.4381](https://arxiv.org/abs/0901.4381). For real internal spaces, as here, the two- and three-point correlations together determine the model set, up to translation and density zero. So the twins **must** differ in their three-point correlations. Theorem E shows that this difference can be as rare as we like.
 
+**Next.** [When is diffraction enough?](unique-or-not.md) tells which quasicrystals have twins, and how many.
+
 Nothing here uses the transcendence of $\ln C$: the same construction works for every irrational rotation.

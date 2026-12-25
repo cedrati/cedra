@@ -41,6 +41,8 @@ A and B are two different Cedra quasicrystals. Their diffraction is **exactly th
 
 The two can also be made as close as we like: 98 % of their points in common, or more, and still two different quasicrystals. [Read the note](docs/homometric-twins.md).
 
+**So when is diffraction enough?** It depends on the window. With one piece, like the original Cedra, it is always enough. Twins can appear from three pieces on. The twins above, in a narrower window, go exactly by two, and other windows give 4, 8, 16… quasicrystals for one diffraction. And the diffraction itself tells the number of pieces. [Read the note](docs/unique-or-not.md).
+
 The windows come from a sister project, [Homometry](https://github.com/cedrati/Homometry), which studies finite sets with the same distances. The two projects were started separately and met here.
 
 ## Main results
@@ -59,8 +61,11 @@ Cedra is algebraic of degree 4: C = √3 + (3/2)√2 − 2. The table lists what
 | 8 | **Theorem D.** 1, ln │C<sub>1</sub>│, …, ln │C<sub>4</sub>│ (Galois conjugates) are linearly independent over ℚ, via the totally split prime 167 | Proven | [higher dimensions](docs/higher-dimensions.md) |
 | 9 | An explicit integer with 2 117 digits gives the Littlewood product n · ‖n ln C<sub>1</sub>‖ · ‖n ln │C<sub>2</sub>│‖ < 1.5 × 10<sup>−7</sup> | Certified computation | [higher dimensions](docs/higher-dimensions.md#littlewood-products) |
 | 10 | **Theorem E.** There are pairs of different Cedra quasicrystals with exactly the same diffraction, as close to each other as we like | Proven, verified to N = 10<sup>6</sup> | [homometric twins](docs/homometric-twins.md) |
-| 11 | {n ln C} is about 5 times *less* uniform than {n/φ} at N = 10<sup>5</sup> | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
-| 12 | The continued fraction of ln C looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
+| 11 | **Theorem F.** A quasicrystal whose window is one interval, like the original Cedra, has no twin | Proven; in Lean for equal cells | [when is diffraction enough](docs/unique-or-not.md) |
+| 12 | **Theorem G.** In a window smaller than a third of the circle, the twins of Theorem E have no other twin | Proven, using Smyth's theorem; in Lean for equal cells | [when is diffraction enough](docs/unique-or-not.md) |
+| 13 | **Theorem H.** Between the twins, each peak keeps its intensity and turns by an explicit angle, given by the tile of the plastic number | Proven, verified to N = 10<sup>6</sup> | [when is diffraction enough](docs/unique-or-not.md) |
+| 14 | {n ln C} is about 5 times *less* uniform than {n/φ} at N = 10<sup>5</sup> | Measured | [`cedra_benchmark.py`](cedra_benchmark.py) |
+| 15 | The continued fraction of ln C looks statistically typical (Khinchin, Lévy, Gauss–Kuzmin) | Measured, not provable with current methods | [near-periods](docs/near-periods.md) |
 
 ## Why it looks golden
 
@@ -98,6 +103,7 @@ git clone https://github.com/cedrati/cedra.git
 cd cedra
 python3 -m unittest test_cedra      # run the test suite
 python3 cedra_twins.py              # the two quasicrystals above
+python3 cedra_unique.py             # when is diffraction enough?
 python3 cedra_near_periods.py       # Theorems A and B; one script per note
 ```
 
@@ -144,12 +150,13 @@ As a consequence, a finite test such as "no period in the first *N* bits" proves
 - **Not the best low-discrepancy choice.** In 1D the golden ratio is optimal and Cedra is about 5 times worse. In 2D, the Cedra Galois orbit beats random sampling but not R2 or Halton; in 4D it is about as good as random (see [higher dimensions](docs/higher-dimensions.md)).
 - **No physical claim.** "Temporal quasicrystal" refers here to a discrete-time mathematical model. The term is also used in physics for driven quantum systems, with which this work makes no connection.
 - **Not special to this constant.** The twins, and most theorems here, work for any irrational rotation. What belongs to Cedra are the explicit values and the closeness to the golden ratio.
-- **Not reviewed.** No mathematician has checked the notes. Claude (Anthropic) wrote the note on homometric twins and its code with the author.
+- **Not reviewed.** No mathematician has checked the notes. Claude (Anthropic) wrote the two notes on twins and their code with the author.
 - **Context.** The results on near-periods, diffraction, S-adic structure and homometric twins belong to the classical theory of rotation words and model sets. The notes give self-contained proofs and explicit values for this example; they do not claim new general theorems.
 
 ## Open questions
 
-- **Twins on the plane.** Do the Penrose tilings, or other planar quasicrystals, have twins as close as those of Theorem E? Baake and Grimm give a planar example of twins. How close such twins can be is not studied here.
+- **Twins of the Penrose tilings.** Planar quasicrystals can have twins as close as we like, and a tiling whose window is a regular octagon has none ([note](docs/unique-or-not.md#in-the-plane)). The Penrose tilings use several windows at the same time: do they have twins?
+- **Wide windows.** Theorem G needs a window smaller than a third of the circle. Do the twins of Theorem E, which fill half of it, have another twin?
 - **Continued fraction of ln C.** It looks typical over 11 393 partial quotients (geometric mean 2.708 against Khinchin's 2.685; q<sub>n</sub><sup>1/n</sup> = 3.295 against Lévy's 3.276), with a giant quotient a<sub>4091</sub> = 73 852. Nothing is known in general for logarithms of algebraic numbers.
 - **Simultaneous approximation.** Is the pair (ln C<sub>1</sub>, ln │C<sub>2</sub>│) badly approximable? Up to n = 2 × 10<sup>6</sup> the normalised records stay above 0.076. Almost every pair is not badly approximable (Khintchine), so a negative answer is expected, but no proof is known.
 - **Littlewood conjecture for the Cedra pair.** It would follow from unbounded partial quotients of ln C. Explicit witnesses go down to 1.5 × 10<sup>−7</sup> (an integer with 2 117 digits), but a proof is out of reach.
@@ -163,16 +170,18 @@ cedra_quasicrystal.py        Model set and Sturmian word, computed checks
 cedra_near_periods.py        Theorems A and B, N = 10^6
 cedra_diffraction.py         Theorem C: Bragg peaks, total intensity, autocorrelation
 cedra_twins.py               Theorem E: two quasicrystals with one diffraction
+cedra_unique.py              Theorems F, G, H: pieces of the window, phases, number of twins
 cedra_sadic.py               S-adic construction, comparison with the Fibonacci word
 cedra_multidim.py            Theorem D: Galois conjugates, 2D and 4D discrepancy
 cedra_littlewood.py          Littlewood products, explicit witnesses along the convergents
 cedra_continued_fraction.py  Continued fraction statistics of ln C
 cedra_benchmark.py           1D discrepancy, chi-squared and autocorrelation benchmark
 cedra_biquadratic.py         Side utility: scale-invariant solver for ax^4 + bx^2 + c = 0
-test_cedra.py                Unit tests (41)
+test_cedra.py                Unit tests (46)
 images/make_twins.py         Draws the figure of this page from the data
 images/make_lemon.py         Draws the blue lemon, with pencil strokes spaced by Cedra
 docs/                        Mathematical notes with proofs
+lean/                        Lean 4 proofs for windows made of equal cells
 ```
 
 ## Citation

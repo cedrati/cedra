@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-25: when is diffraction enough?
+
+### Added
+- `docs/unique-or-not.md`: a window in one piece has no twin (Theorem F); the twins of Theorem E, in less than a third of the circle, have no other twin (Theorem G); 2^(k-1) quasicrystals with one diffraction; the phase shift between the peaks of the twins (Theorem H); remarks on the plane.
+- `cedra_unique.py`: pieces counted by the near-period 47, phases, families of twins.
+- `lean/Pieces.lean`: the finite statements, for windows made of equal cells.
+- 5 new tests (46 total).
+
+### Changed
+- README: results 11 to 13, two open questions updated.
+
 ## 2026-12-23: homometric twins
 
 ### Added
