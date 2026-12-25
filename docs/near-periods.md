@@ -28,7 +28,7 @@ $$\boxed{\ \lim_{N\to\infty} \frac{\mathrm{card}\lbrace1 \le n \le N : w(n) \neq
 $$w(n) \neq w(n+q) \iff x_n \in A \thinspace\triangle\thinspace(A - \delta).$$
 This set is a finite union of intervals of measure $2\min(\lVert q\alpha\rVert, \tau, 1-\tau)$ by the lemma. By Weyl's equidistribution theorem ($\alpha$ irrational), the proportion of $n \le N$ with $x_n$ in a finite union of intervals tends to its measure. $\square$
 
-The convergence is quantitative: the set is a union of at most four intervals of $[0,1)$, so the error at rank $N$ is at most $8 D^*_N$, where $D^*_N$ is the star discrepancy of $(x_n)$.
+The convergence is quantitative: the set is a union of at most four intervals of $[0,1)$, so the error at rank $N$ is at most $8 D^{\ast}_N$, where $D^{\ast}_N$ is the star discrepancy of $(x_n)$.
 
 **Corollary (aperiodicity, quantified).** Since $q\alpha \notin \mathbb{Z}$, every shift fails on a set of positive density: $w$ is not periodic, not even eventually periodic. The "best" near-periods are the $q$ that minimise $\lVert q\alpha\rVert$, that is the convergent denominators $q_k$ (best approximation property). They fail with density $2\lVert q_k \alpha\rVert < 2/q_{k+1}$.
 
